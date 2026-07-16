@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cantinho do Cuidado - Acompanhamento Escolar Infantil</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<style>
+:root {
+  --rosa-blush: #F6C1D1;
+  --azul-bebe: #BFD9F2;
+  --amarelo-manteiga: #F7E3A1;
+  --lilas-suave: #D9C6E8;
+  --verde-menta: #CFE6DC;
+  --pessego-claro: #F4C6A6;
+  --branco-quente: #FFF9F4;
+  --bege-dourado: #EAD9C3;
+  --texto: #3A3A3A;
+  --texto-claro: #6B6B6B;
+}
+
+* {
+  font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+body {
+  background: var(--branco-quente);
+  color: var(--texto);
+}
+
+.bg-gradient-main {
+  background: linear-gradient(135deg, var(--rosa-blush) 0%, var(--azul-bebe) 50%, var(--lilas-suave) 100%);
+}
+
+.bg-gradient-card {
+  background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.7) 100%);
+  backdrop-filter: blur(10px);
+}
+
+.card-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0,0,0,0.08);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--rosa-blush), var(--lilas-suave));
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  transform: scale(1.02);
+  box-shadow: 0 8px 16px rgba(246, 193, 209, 0.4);
+}
+
+.btn-emergency {
+  background: linear-gradient(135deg, #FF6B6B, #FF8E53);
+  animation: pulse-emergency 2s infinite;
+}
+
+@keyframes pulse-emergency {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 107, 107, 0.4); }
+  50% { box-shadow: 0 0 0 12px rgba(255, 107, 107, 0); }
+}
+
+.slide-in {
+  animation: slideIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.mood-btn {
+  transition: all 0.2s ease;
+  font-size: 2rem;
+  filter: grayscale(0.5);
+}
+
+.mood-btn:hover, .mood-btn.active {
+  transform: scale(1.2);
+  filter: grayscale(0);
+}
+
+.activity-check {
+  transition: all 0.2s ease;
+}
+
+.activity-check.checked {
+  background: var(--verde-menta);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bege-dourado);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--rosa-blush);
+  border-radius: 10px;
+}
+
+.status-badge {
+  animation: statusBlink 2s ease infinite;
+}
+
+@keyframes statusBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+@media (max-width: 640px) {
+  .mood-btn { font-size: 1.75rem; }
+}
+</style>
+</head>
+<body class="min-h-screen">
+<div id="app" class="min-h-screen">
+
+<!-- LOGIN SCREEN -->
+<div id="loginScreen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-main">
+  <div class="w-full max-w-md">
+    <div class="bg-gradient-card rounded-3xl shadow-2xl p-8 slide-in">
+      <div class="text-center mb-8">
+        <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-br from-pink-200 to-purple-200 flex items-center justify-center">
+          <i data-lucide="baby" class="w-10 h-10 text-gray-700"></i>
+        </div>
+        <h1 class="text-3xl font-bold text-gray-800 mb-2">Cantinho do Cuidado</h1>
+        <p class="text-gray-600">Acompanhamento escolar infantil</p>
+      </div>
+      
+      <div class="space-y-3">
+        <button onclick="login('familiar')" class="w-full p-5 rounded-2xl bg-white border-2 border-transparent hover:border-pink-200 card-hover flex items-center gap-4 group">
+          <div class="w-14 h-14 rounded-xl flex items-center justify-center" style="background: var(--rosa-blush)">
+            <i data-lucide="heart" class="w-7 h-7 text-white"></i>
+          </div>
+          <div class="text-left flex-1">
+            <h3 class="font-semibold text-gray-800">Responsável Familiar</h3>
+            <p class="text-sm text-gray-500">Acompanhe seu pequeno</p>
+          </div>
+          <i data-lucide="chevron-right" class="w-5 h-5 text-gray-400 group-hover:translate-x-1 transition-transform"></i>
+        </button>
+
+        <button onclick="login('supervisor')" class="w-full p-5 rounded-2xl bg-white border-2 border-transparent hover:border-blue-200 card-hover flex items-center gap-4 group">
+          <div class="w-14 h-14 rounded-xl flex items-center justify-center" style="background: var(--azul-bebe)">
+            <i data-lucide="graduation-cap" class="w-7 h-7 text-gray-700"></i>
+          </div>
+          <div class="text-left flex-1">
+            <h3 class="font-semibold text-gray-800">Supervisor da Sala</h3>
+            <p class="text-sm text-gray-500">Registrar atividades</p>
+          </div>
+          <i data-lucide="chevron-right" class="w-5 h-5 text-gray-400 group-hover:translate-x-1 transition-transform"></i>
+        </button>
+
+        <button onclick="login('admin')" class="w-full p-5 rounded-2xl bg-white border-2 border-transparent hover:border-purple-200 card-hover flex items-center gap-4 group">
+          <div class="w-14 h-14 rounded-xl flex items-center justify-center" style="background: var(--lilas-suave)">
+            <i data-lucide="shield" class="w-7 h-7 text-gray-700"></i>
+          </div>
+          <div class="text-left flex-1">
+            <h3 class="font-semibold text-gray-800">Administrador</h3>
+            <p class="text-sm text-gray-500">Gerenciar escola</p>
+          </div>
+          <i data-lucide="chevron-right" class="w-5 h-5 text-gray-400 group-hover:translate-x-1 transition-transform"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FAMILIAR DASHBOARD -->
+<div id="familiarScreen" class="hidden min-h-screen pb-20">
+  <header class="sticky top-0 z-40 bg-gradient-card border-b border-pink-100 shadow-sm">
+    <div class="max-w-4xl mx-auto px-4 py-4">
+      <div class="flex items-center justify-between">
+        <button onclick="backToDashboard()" class="p-2 rounded-xl hover:bg-pink-50 transition-colors">
+          <i data-lucide="arrow-left" class="w-5 h-5"></i>
+        </button>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-pink-200 to-purple-200 flex items-center justify-center">
+            <i data-lucide="baby" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h2 class="font-semibold text-gray-800">Olá, Ana!</h2>
+            <p class="text-xs text-gray-500">Responsável Familiar</p>
+          </div>
+        </div>
+        <button onclick="logout()" class="p-2 rounded-xl hover:bg-red-50 transition-colors">
+          <i data-lucide="log-out" class="w-5 h-5 text-red-500"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 py-6 space-y-4">
+    <!-- Child Selector -->
+    <div class="bg-white rounded-2xl p-5 shadow-sm">
+      <div class="flex items-center gap-4">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-yellow-100 to-orange-100 flex items-center justify-center text-3xl">
+          👶
+        </div>
+        <div class="flex-1">
+          <h3 class="font-bold text-lg text-gray-800">Lucas Silva</h3>
+          <p class="text-sm text-gray-500">Berçário II - Turma A</p>
+          <div class="flex items-center gap-2 mt-1">
+            <span class="status-badge w-2 h-2 rounded-full bg-green-400"></span>
+            <span class="text-xs font-medium text-green-600">Presente na escola</span>
+          </div>
+        </div>
+        <button class="p-2 rounded-lg hover:bg-gray-50">
+          <i data-lucide="chevron-down" class="w-5 h-5 text-gray-400"></i>
+        </button>
+      </div>
+      
+      <!-- Alergias em Destaque -->
+      <div class="mt-4 p-3 rounded-xl border-2 border-red-200 bg-red-50 flex items-start gap-2">
+        <i data-lucide="alert-triangle" class="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5"></i>
+        <div>
+          <p class="text-xs font-semibold text-red-800 mb-1">ATENÇÃO - ALERGIAS</p>
+          <p class="text-sm text-red-700">Amendoim, Lactose</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Entry/Exit Real Time -->
+    <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-5 shadow-sm">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-semibold text-gray-800 flex items-center gap-2">
+          <i data-lucide="clock" class="w-5 h-5"></i>
+          Entrada/Saída
+        </h3>
+        <span class="px-3 py-1 rounded-full text-xs font-medium" style="background: var(--azul-bebe)">Hoje</span>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div class="bg-white rounded-xl p-4">
+          <p class="text-xs text-gray-500 mb-1">Entrada</p>
+          <p class="text-2xl font-bold text-gray-800">07:42</p>
+          <p class="text-xs text-green-600 mt-1">✓ Registrada</p>
+        </div>
+        <div class="bg-white rounded-xl p-4">
+          <p class="text-xs text-gray-500 mb-1">Saída</p>
+          <p class="text-2xl font-bold text-gray-400">--:--</p>
+          <p class="text-xs text-gray-400 mt-1">Aguardando</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Stats -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div class="bg-white rounded-2xl p-4 shadow-sm text-center">
+        <div class="w-12 h-12 mx-auto mb-2 rounded-xl flex items-center justify-center" style="background: var(--amarelo-manteiga)">
+          <i data-lucide="utensils" class="w-6 h-6 text-gray-700"></i>
+        </div>
+        <p class="text-2xl font-bold text-gray-800">3</p>
+        <p class="text-xs text-gray-500">Refeições</p>
+      </div>
+      <div class="bg-white rounded-2xl p-4 shadow-sm text-center">
+        <div class="w-12 h-12 mx-auto mb-2 rounded-xl flex items-center justify-center" style="background: var(--lilas-suave)">
+          <i data-lucide="moon" class="w-6 h-6 text-gray-700"></i>
+        </div>
+        <p class="text-2xl font-bold text-gray-800">2h</p>
+        <p class="text-xs text-gray-500">Sono</p>
+      </div>
+      <div class="bg-white rounded-2xl p-4 shadow-sm text-center">
+        <div class="w-12 h-12 mx-auto mb-2 rounded-xl flex items-center justify-center" style="background: var(--verde-menta)">
+          <i data-lucide="droplets" class="w-6 h-6 text-gray-700"></i>
+        </div>
+        <p class="text-2xl font-bold text-gray-800">4</p>
+        <p class="text-xs text-gray-500">Fraldas</p>
+      </div>
+      <div class="bg-white rounded-2xl p-4 shadow-sm text-center">
+        <div class="w-12 h-12 mx-auto mb-2 rounded-xl flex items-center justify-center" style="background: var(--pessego-claro)">
+          <p class="text-2xl">😊</p>
+        </div>
+        <p class="text-xs text-gray-500 mt-1">Humor</p>
+      </div>
+    </div>
+
+    <!-- Alimentação -->
+    <div class="bg-white rounded-2xl p-5 shadow-sm">
+      <h3 class="font-semibold text-gray-800 mb-4 flex items-center gap-2">
+        <i data-lucide="utensils" class="w-5 h-5" style="color: var(--amarelo-manteiga)"></i>
+        Alimentação de Hoje
+      </h3>
+      <div class="space-y-3">
+        <div class="flex items-center gap-3 p-3 rounded-xl bg-gray-50">
+          <div class="w-10 h-10 rounded-lg bg-white flex items-center justify-center">🌅</div>
+          <div class="flex-1">
+            <p class="text-sm font-medium text-gray-800">Café da manhã</p>
+            <p class="text-xs text-gray-500">08:15 - 80% consumido</p>
+          </div>
+          <span class="text-green-600 text-sm font-medium">✓</span>
+        </div>
+        <div class="flex items-center gap-3 p-3 rounded-xl bg-gray-50">
+          <div class="w-10 h-10 rounded-lg bg-white flex items-center justify-center">🍎</div>
+          <div class="flex-1">
+            <p class="text-sm font-medium text-gray-800">Lanche manhã</p>
+            <p class="text-xs text-gray-500">10:00 - 100% consumido</p>
+          </div>
+          <span class="text-green-600 text-sm font-medium">✓</span>
+        </div>
+        <div class="flex items-center gap-3 p-3 rounded-xl bg-gray-50">
+          <div class="w-10 h-10 rounded-lg bg-white flex items-center justify-center">🍽️</div>
+          <div class="flex-1">
+            <p class="text-sm font-medium text-gray-800">Almoço</p>
+            <p class="text-xs text-gray-500">12:00 - 70% consumido</p>
+          </div>
+          <span class="text-green-600 text-sm font-medium">✓</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sono -->
+    <div class="bg-white rounded-2xl p-5 shadow-sm">
+      <h3 class="font-semibold text-gray-800 mb-4 flex items-center gap-2">
+        <i data-lucide="moon" class="w-5 h-5" style="color: var(--lilas-suave)"></i>
+        Sono
+      </h3>
+      <div class="space-y-3">
+        <div class="p-4 rounded-xl bg-purple-50">
+          <div class="flex items-center justify-between mb-2">
+            <p class="text-sm font-medium text-gray-800">Soneca da manhã</p>
+            <span class="text-xs px-2 py-1 rounded-full bg-white text-gray-600">09:30 - 11:30</span>
+          </div>
+          <p class="text-2xl font-bold text-purple-600">2h 00min</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trocas de Fralda -->
+    <div class="bg-white rounded-2xl p-5 shadow-sm">
+      <h3 class="font-semibold text-gray-800 mb-4 flex items-center gap-2">
+        <i data-lucide="droplets" class="w-5 h-5" style="color: var(--verde-menta)"></i>
+        Trocas de Fralda
+      </h3>
+      <div class="grid grid-cols-4 gap-2">
+        <div class="p-3 rounded-xl bg-gray-50 text-center">
+          <p class="text-xs text-gray-500 mb-1">08:00</p>
+          <p class="text-2xl">💧</p>
+        </div>
+        <div class="p-3 rounded-xl bg-gray-50 text-center">
+          <p class="text-xs text-gray-500 mb-1">10:30</p>
+          <p class="text-2xl">💧</p>
+        </div>
+        <div class="p-3 rounded-xl bg-gray-50 text-center">
+          <p class="text-xs text-gray-500 mb-1">12:45</p>
+          <p class="text-2xl">💩</p>
+        </div>
+        <div class="p-3 rounded-xl bg-gray-50 text-center">
+          <p class="text-xs text-gray-500 mb-1">14:20</p>
+          <p class="text-2xl">💧</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Humor do Dia -->
+    <div class="bg-white rounded-2xl p-5 shadow-sm">
+      <h3 class="font-semibold text-gray-800 mb-4">Humor com Emojis</h3>
+      <div class="flex flex-wrap justify-center gap-4">
+        <div class="text-center">
+          <p class="text-4xl mb-1 opacity-100">😊</p>
+          <p class="text-xs text-gray-500">08:00</p>
+        </div>
+        <div class="text-center">
+          <p class="text-4xl mb-1 opacity-100">😊</p>
+          <p class="text-xs text-gray-500">10:30</p>
+        </div>
+        <div class="text-center">
+          <p class="text-4xl mb-1 opacity-100">😴</p>
+          <p class="text-xs text-gray-500">12:00</p>
+        </div>
+        <div class="text-center">
+          <p class="text-4xl mb-1 opacity-100">😊</p>
+          <p class="text-xs text-gray-500">14:30</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Atividades do Dia -->
+    <div class="bg-white rounded-2xl p-5 shadow-sm">
+      <h3 class="font-semibold text-gray-800 mb-4 flex items-center gap-2">
+        <i data-lucide="palette" class="w-5 h-5" style="color: var(--pessego-claro)"></i>
+        Atividades do Dia
+      </h3>
+      <div class="space-y-2">
+        <div class="flex items-center gap-3 p-3 rounded-xl" style="background: var(--verde-menta)">
+          <span class="text-xl">✓</span>
+          <div class="flex-1">
+            <p class="text-sm font-medium text-gray-800">Pintura com dedos</p>
+            <p class="text-xs text-gray-600">09:00 - Manhã</p>
+          </div>
+          <span class="text-2xl">👍</span>
+        </div>
+        <div class="flex items-center gap-3 p-3 rounded-xl" style="background: var(--verde-menta)">
+          <span class="text-xl">✓</span>
+          <div class="flex-1">
+            <p class="text-sm font-medium text-gray-800">Música e movimento</p>
+            <p class="text-xs text-gray-600">11:00 - Manhã</p>
+          </div>
+          <span class="text-2xl">👍</span>
+        </div>
+        <div class="flex items-center gap-3 p-3 rounded-xl bg-gray-50">
+          <span class="text-xl text-gray-300">○</span>
+          <div class="flex-1">
+            <p class="text-sm font-medium text-gray-800">História e cochilo</p>
+            <p class="text-xs text-gray-500">15:00 - Tarde</p>
+          </div>
+          <span class="text-xl opacity-30">⏰</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recados -->
+    <div class="bg-white rounded-2xl p-5 shadow-sm">
+      <h3 class="font-semibold text-gray-800 mb-4 flex items-center gap-2">
+        <i data-lucide="message-square" class="w-5 h-5" style="color: var(--rosa-blush)"></i>
+        Recados da Escola
+      </h3>
+      <div class="space-y-3">
+        <div class="p-4 rounded-xl border-l-4" style="border-color: var(--azul-bebe); background: #F0F7FF">
+          <div class="flex items-start justify-between mb-1">
+            <p class="text-sm font-medium text-gray-800">Prof. Carla</p>
+            <p class="text-xs text-gray-500">Hoje, 14:30</p>
+          </div>
+          <p class="text-sm text-gray-600">Lucas brincou muito bem hoje! Está se adaptando super bem com os coleguinhas 😊</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Programação da Semana -->
+    <div class="bg-white rounded-2xl p-5 shadow-sm">
+      <h3 class="font-semibold text-gray-800 mb-4 flex items-center gap-2">
+        <i data-lucide="calendar" class="w-5 h-5" style="color: var(--lilas-suave)"></i>
+        Programação da Semana
+      </h3>
+      <div class="space-y-2">
+        <div class="flex items-center gap-3 p-3 rounded-xl bg-gray-50">
+          <div class="w-12 h-12 rounded-lg bg-white flex items-center justify-center">
+            <p class="text-xs font-bold" style="color: var(--rosa-blush)">SEG</p>
+          </div>
+          <div class="flex-1">
+            <p class="text-sm font-medium text-gray-800">Atividade Sensorial</p>
+            <p class="text-xs text-gray-500">Texturas e sons</p>
+          </div>
+        <div class="flex items-center gap-3 p-3 rounded-xl bg-gray-50">
+          <div class="w-12 h-12 rounded-lg bg-white flex items-center justify-center">
+            <p class="text-xs font-bold" style="color: var(--azul-bebe)">TER</p>
+          </div>
+          <div class="flex-1">
+            <p class="text-sm font-medium text-gray-800">Musicalização</p>
+            <p class="text-xs text-gray-500">Instrumentos e cantigas</p>
+          </div>
+        <div class="flex items-center gap-3 p-3 rounded-xl bg-gray-50">
+          <div class="w-12 h-12 rounded-lg bg-white flex items-center justify-center">
+            <p class="text-xs font-bold" style="color: var(--amarelo-manteiga)">QUA</p>
+          </div>
+          <div class="flex-1">
+            <p class="text-sm font-medium text-gray-800">Parque</p>
+            <p class="text-xs text-gray-500">Atividades ao ar livre</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3 p-3 rounded-xl" style="background: var(--verde-menta)">
+          <div class="w-12 h-12 rounded-lg bg-white flex items-center justify-center">
+            <p class="text-xs font-bold" style="color: var(--verde-menta)">QUI</p>
+          </div>
+          <div class="flex-1">
+            <p class="text-sm font-medium text-gray-800">Pintura</p>
+            <p class="text-xs text-gray-600">Hoje - Em andamento</p>
+          </div>
+        <div class="flex items-center gap-3 p-3 rounded-xl bg-gray-50">
+          <div class="w-12 h-12 rounded-lg bg-white flex items-center justify-center">
+            <p class="text-xs font-bold" style="color: var(--pessego-claro)">SEX</p>
+          </div>
+          <div class="flex-1">
+            <p class="text-sm font-medium text-gray-800">Contação de História</p>
+            <p class="text-xs text-gray-500">Teatro de fantoches</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Botão Emergência -->
+    <button onclick="showEmergency()" class="w-full btn-emergency text-white font-semibold py-4 rounded-2xl shadow-lg flex items-center justify-center gap-2">
+      <i data-lucide="phone-call" class="w-5 h-5"></i>
+      Emergência - Contatar Escola
+    </button>
+  </main>
+</div>
+
+<!-- SUPERVISOR DASHBOARD -->
+<div id="supervisorScreen" class="hidden min-h-screen pb-20">
+  <header class="sticky top-0 z-40 bg-gradient-card border-b border-blue-100 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-4">
+      <div class="flex items-center justify-between">
+        <button onclick="backToSupervisorDash()" class="p-2 rounded-xl hover:bg-blue-50 transition-colors" id="supervisorBackBtn" style="display: none;">
+          <i data-lucide="arrow-left" class="w-5 h-5"></i>
+        </button>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-200 to-cyan-200 flex items-center justify-center">
+            <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h2 class="font-semibold text-gray-800">Prof. Carla</h2>
+            <p class="text-xs text-gray-500">Supervisor - Berçário II A</p>
+          </div>
+        <button onclick="logout()" class="p-2 rounded-xl hover:bg-red-50 transition-colors">
+          <i data-lucide="log-out" class="w-5 h-5 text-red-500"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Supervisor Main View -->
+  <div id="supervisorMain">
+    <main class="max-w-6xl mx-auto px-4 py-6">
+      <div class="mb-6">
+        <h3 class="text-2xl font-bold text-gray-800 mb-2">Lista de Alunos</h3>
+        <p class="text-sm text-gray-500">Selecione um aluno para registrar atividades</p>
+      </div>
+
+      <!-- Search -->
+      <div class="mb-4">
+        <div class="relative">
+          <i data-lucide="search" class="w-5 h-5 text-gray-400 absolute left-4 top-1/2 -translate-y-1/2"></i>
+          <input type="text" placeholder="Buscar aluno..." class="w-full pl-12 pr-4 py-3 rounded-2xl border-2 border-gray-200 focus:border-blue-300 focus:outline-none bg-white">
+        </div>
+      </div>
+
+      <!-- Students Grid -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+        <button onclick="openStudentRecord('Lucas Silva')" class="bg-white rounded-2xl p-5 shadow-sm card-hover text-left">
+          <div class="flex items-start gap-3 mb-3">
+            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-yellow-100 to-orange-100 flex items-center justify-center text-2xl">
+              👶
+            </div>
+            <div class="flex-1">
+              <h4 class="font-semibold text-gray-800">Lucas Silva</h4>
+              <p class="text-xs text-gray-500">1 ano e 8 meses</p>
+              <div class="flex items-center gap-1 mt-1">
+                <span class="w-2 h-2 rounded-full bg-green-400"></span>
+                <span class="text-xs text-green-600">Presente</span>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center justify-between text-xs text-gray-600 pt-3 border-t border-gray-100">
+            <span>Entrada: 07:42</span>
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </div>
+        </button>
+
+        <button onclick="openStudentRecord('Maria Oliveira')" class="bg-white rounded-2xl p-5 shadow-sm card-hover text-left">
+          <div class="flex items-start gap-3 mb-3">
+            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-pink-100 to-rose-100 flex items-center justify-center text-2xl">
+              👧
+            </div>
+            <div class="flex-1">
+              <h4 class="font-semibold text-gray-800">Maria Oliveira</h4>
+              <p class="text-xs text-gray-500">1 ano e 10 meses</p>
+              <div class="flex items-center gap-1 mt-1">
+                <span class="w-2 h-2 rounded-full bg-green-400"></span>
+                <span class="text-xs text-green-600">Presente</span>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center justify-between text-xs text-gray-600 pt-3 border-t border-gray-100">
+            <span>Entrada: 07:55</span>
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </div>
+        </button>
+
+        <button onclick="openStudentRecord('Pedro Santos')" class="bg-white rounded-2xl p-5 shadow-sm card-hover text-left">
+          <div class="flex items-start gap-3 mb-3">
+            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-100 to-cyan-100 flex items-center justify-center text-2xl">
+              👦
+            </div>
+            <div class="flex-1">
+              <h4 class="font-semibold text-gray-800">Pedro Santos</h4>
+              <p class="text-xs text-gray-500">1 ano e 7 meses</p>
+              <div class="flex items-center gap-1 mt-1">
+                <span class="w-2 h-2 rounded-full bg-gray-300"></span>
+                <span class="text-xs text-gray-500">Ausente</span>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center justify-between text-xs text-gray-600 pt-3 border-t border-gray-100">
+            <span>Não chegou</span>
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </div>
+        </button>
+      </div>
+
+      <!-- Chat Section -->
+      <div class="mt-8">
+        <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center gap-2">
+          <i data-lucide="message-circle" class="w-6 h-6" style="color: var(--azul-bebe)"></i>
+          Chat com Responsáveis
+        </h3>
+        <div class="bg-white rounded-2xl p-5 shadow-sm">
+          <div class="space-y-3 max-h-96 overflow-y-auto mb-4">
+            <div class="flex gap-3">
+              <div class="w-10 h-10 rounded-full bg-pink-100 flex items-center justify-center flex-shrink-0">
+                <i data-lucide="user" class="w-5 h-5 text-pink-600"></i>
+              </div>
+              <div class="flex-1">
+                <div class="bg-gray-100 rounded-2xl rounded-tl-sm p-3">
+                  <p class="text-xs font-semibold text-gray-700 mb-1">Ana - Mãe do Lucas</p>
+                  <p class="text-sm text-gray-700">Olá prof! Lucas dormiu bem?</p>
+                </div>
+                <p class="text-xs text-gray-400 mt-1">14:20</p>
+              </div>
+            <div class="flex gap-3 justify-end">
+              <div class="flex-1 max-w-[80%]">
+                <div class="bg-blue-500 text-white rounded-2xl rounded-tr-sm p-3">
+                  <p class="text-sm">Oi Ana! Sim, ele dormiu 2h super tranquilo 😊</p>
+                </div>
+                <p class="text-xs text-gray-400 mt-1 text-right">14:22</p>
+              </div>
+            </div>
+          <div class="flex gap-2">
+            <input type="text" placeholder="Digite uma mensagem..." class="flex-1 px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-blue-300 focus:outline-none bg-gray-50">
+            <button class="px-5 py-3 rounded-xl btn-primary text-white">
+              <i data-lucide="send" class="w-5 h-5"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Student Record View -->
+  <div id="studentRecord" class="hidden">
+    <main class="max-w-4xl mx-auto px-4 py-6 space-y-4">
+      <div class="bg-white rounded-2xl p-5 shadow-sm">
+        <div class="flex items-center gap-4 mb-4">
+          <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-yellow-100 to-orange-100 flex items-center justify-center text-3xl">
+            👶
+          </div>
+          <div class="flex-1">
+            <h3 class="font-bold text-xl text-gray-800" id="selectedStudentName">Lucas Silva</h3>
+            <p class="text-sm text-gray-500">Berçário II - Turma A</p>
+          </div>
+          <button onclick="showEmergency()" class="p-3 rounded-xl btn-emergency text-white">
+            <i data-lucide="phone-call" class="w-5 h-5"></i>
+          </button>
+        </div>
+        
+        <!-- Alergias -->
+        <div class="p-3 rounded-xl border-2 border-red-200 bg-red-50 flex items-start gap-2">
+          <i data-lucide="alert-triangle" class="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5"></i>
+          <div>
+            <p class="text-xs font-semibold text-red-800 mb-1">ALERGIAS</p>
+            <p class="text-sm text-red-700">Amendoim, Lactose</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Registrar Entrada/Saída -->
+      <div class="bg-white rounded-2xl p-5 shadow-sm">
+        <h3 class="font-semibold text-gray-800 mb-4">Registrar Entrada/Saída</h3>
+        <div class="grid grid-cols-2 gap-3">
+          <button class="p-4 rounded-xl border-2 border-green-200 bg-green-50 hover:bg-green-100 transition-colors">
+            <i data-lucide="log-in" class="w-6 h-6 text-green-600 mx-auto mb-2"></i>
+            <p class="text-sm font-medium text-green-700">Entrada</p>
+          </button>
+          <button class="p-4 rounded-xl border-2 border-red-200 bg-red-50 hover:bg-red-100 transition-colors">
+            <i data-lucide="log-out" class="w-6 h-6 text-red-600 mx-auto mb-2"></i>
+            <p class="text-sm font-medium text-red-700">Saída</p>
+          </button>
+        </div>
+      </div>
+
+      <!-- Registrar Alimentação -->
+      <div class="bg-white rounded-2xl p-5 shadow-sm">
+        <h3 class="font-semibold text-gray-800 mb-4">Alimentação</h3>
+        <div class="space-y-3">
+          <div class="flex gap-2">
+            <select class="flex-1 px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-blue-300 focus:outline-none bg-gray-50">
+              <option>Café da manhã</option>
+              <option>Lanche manhã</option>
+              <option>Almoço</option>
+              <option>Lanche tarde</option>
+            </select>
+            <select class="px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-blue-300 focus:outline-none bg-gray-50">
+              <option>100%</option>
+              <option>80%</option>
+              <option>60%</option>
+              <option>40%</option>
+              <option>20%</option>
+              <option>Não comeu</option>
+            </select>
+          </div>
+          <button class="w-full py-3 rounded-xl btn-primary text-white font-medium">Registrar Refeição</button>
+        </div>
+      </div>
+
+      <!-- Registrar Sono -->
+      <div class="bg-white rounded-2xl p-5 shadow-sm">
+        <h3 class="font-semibold text-gray-800 mb-4">Sono</h3>
+        <div class="grid grid-cols-2 gap-3 mb-3">
+          <div>
+            <label class="text-xs text-gray-500 mb-1 block">Início</label>
+            <input type="time" class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-blue-300 focus:outline-none bg-gray-50">
+          </div>
+          <div>
+            <label class="text-xs text-gray-500 mb-1 block">Fim</label>
+            <input type="time" class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-blue-300 focus:outline-none bg-gray-50">
+          </div>
+        </div>
+        <button class="w-full py-3 rounded-xl btn-primary text-white font-medium">Registrar Sono</button>
+      </div>
+
+      <!-- Registrar Fralda -->
+      <div class="bg-white rounded-2xl p-5 shadow-sm">
+        <h3 class="font-semibold text-gray-800 mb-4">Troca de Fralda</h3>
+        <div class="grid grid-cols-3 gap-3 mb-3">
+          <button class="p-4 rounded-xl border-2 border-blue-200 bg-blue-50 hover:bg-blue-100 transition-colors">
+            <p class="text-2xl mb-1">💧</p>
+            <p class="text-xs font-medium text-blue-700">Xixi</p>
+          </button>
+          <button class="p-4 rounded-xl border-2 border-amber-200 bg-amber-50 hover:bg-amber-100 transition-colors">
+            <p class="text-2xl mb-1">💩</p>
+            <p class="text-xs font-medium text-amber-700">Cocô</p>
+          </button>
+          <button class="p-4 rounded-xl border-2 border-gray-200 bg-gray-50 hover:bg-gray-100 transition-colors">
+            <p class="text-2xl mb-1">✨</p>
+            <p class="text-xs font-medium text-gray-700">Seca</p>
+          </button>
+        </div>
+        <button class="w-full py-3 rounded-xl btn-primary text-white font-medium">Registrar Troca</button>
+      </div>
+
+      <!-- Registrar Humor -->
+      <div class="bg-white rounded-2xl p-5 shadow-sm">
+        <h3 class="font-semibold text-gray-800 mb-4">Humor</h3>
+        <div class="flex flex-wrap justify-center gap-3 mb-4">
+          <button class="mood-btn" onclick="selectMood(this, 'feliz')">😊</button>
+          <button class="mood-btn" onclick="selectMood(this, 'neutro')">😐</button>
+          <button class="mood-btn" onclick="selectMood(this, 'triste')">😢</button>
+          <button class="mood-btn" onclick="selectMood(this, 'sono')">😴</button>
+          <button class="mood-btn" onclick="selectMood(this, 'bravo')">😠</button>
+          <button class="mood-btn" onclick="selectMood(this, 'doente')">🤒</button>
+        </div>
+        <button class="w-full py-3 rounded-xl btn-primary text-white font-medium">Registrar Humor</button>
+      </div>
+
+      <!-- Registrar Atividades -->
+      <div class="bg-white rounded-2xl p-5 shadow-sm">
+        <h3 class="font-semibold text-gray-800 mb-4">Marcar Atividades Realizadas</h3>
+        <div class="space-y-2 mb-4">
+          <label class="flex items-center gap-3 p-3 rounded-xl bg-gray-50 cursor-pointer hover:bg-gray-100">
+            <input type="checkbox" class="w-5 h-5 rounded text-pink-500 focus:ring-pink-300" checked>
+            <span class="flex-1 text-sm text-gray-800">Pintura com dedos</span>
+            <span class="text-xl">✓</span>
+          </label>
+          <label class="flex items-center gap-3 p-3 rounded-xl bg-gray-50 cursor-pointer hover:bg-gray-100">
+            <input type="checkbox" class="w-5 h-5 rounded text-pink-500 focus:ring-pink-300" checked>
+            <span class="flex-1 text-sm text-gray-800">Música e movimento</span>
+            <span class="text-xl">✓</span>
+          </label>
+          <label class="flex items-center gap-3 p-3 rounded-xl bg-gray-50 cursor-pointer hover:bg-gray-100">
+            <input type="checkbox" class="w-5 h-5 rounded text-pink-500 focus:ring-pink-300">
+            <span class="flex-1 text-sm text-gray-800">História e cochilo</span>
+            <span class="text-xl opacity-30">○</span>
+          </label>
+        </div>
+        <button class="w-full py-3 rounded-xl btn-primary text-white font-medium">Salvar Atividades</button>
+      </div>
+
+      <!-- Controle Medicação -->
+      <div class="bg-white rounded-2xl p-5 shadow-sm">
+        <h3 class="font-semibold text-gray-800 mb-4 flex items-center gap-2">
+          <i data-lucide="pill" class="w-5 h-5" style="color: var(--lilas-suave)"></i>
+          Controle de Medicação
+        </h3>
+        <div class="p-4 rounded-xl bg-yellow-50 border-2 border-yellow-200 mb-3">
+          <p class="text-xs font-semibold text-yellow-800 mb-1">MEDICAÇÃO PRESCRITA</p>
+          <p class="text-sm text-gray-800">Paracetamol 100mg - 14:00</p>
+          <p class="text-xs text-gray-600 mt-1">Prescrito por: Dra. Maria</p>
+        </div>
+        <button class="w-full py-3 rounded-xl border-2 border-yellow-300 bg-yellow-50 hover:bg-yellow-100 text-yellow-800 font-medium flex items-center justify-center gap-2">
+          <i data-lucide="check-circle" class="w-5 h-5"></i>
+          Confirmar Administração
+        </button>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- ADMIN DASHBOARD -->
+<div id="adminScreen" class="hidden min-h-screen pb-20">
+  <header class="sticky top-0 z-40 bg-gradient-card border-b border-purple-100 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-4">
+      <div class="flex items-center justify-between">
+        <button onclick="backToAdminDash()" class="p-2 rounded-xl hover:bg-purple-50 transition-colors" id="adminBackBtn" style="display: none;">
+          <i data-lucide="arrow-left" class="w-5 h-5"></i>
+        </button>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-purple-200 to-pink-200 flex items-center justify-center">
+            <i data-lucide="shield" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h2 class="font-semibold text-gray-800">Diretora Patrícia</h2>
+            <p class="text-xs text-gray-500">Administrador</p>
+          </div>
+        </div>
+        <button onclick="logout()" class="p-2 rounded-xl hover:bg-red-50 transition-colors">
+          <i data-lucide="log-out" class="w-5 h-5 text-red-500"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="adminMain">
+    <main class="max-w-6xl mx-auto px-4 py-6">
+      <!-- Dashboard Geral -->
+      <div class="mb-6">
+        <h3 class="text-2xl font-bold text-gray-800 mb-4">Dashboard Geral</h3>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+          <div class="bg-white rounded-2xl p-5 shadow-sm">
+            <div class="flex items-center justify-between mb-3">
+              <div class="w-12 h-12 rounded-xl flex items-center justify-center" style="background: var(--azul-bebe)">
+                <i data-lucide="users" class="w-6 h-6 text-gray-700"></i>
+              </div>
+              <span class="text-xs font-medium text-green-600">+5%</span>
+            </div>
+            <p class="text-3xl font-bold text-gray-800">142</p>
+            <p class="text-sm text-gray-500">Alunos Ativos</p>
+          </div>
+          <div class="bg-white rounded-2xl p-5 shadow-sm">
+            <div class="flex items-center justify-between mb-3">
+              <div class="w-12 h-12 rounded-xl flex items-center justify-center" style="background: var(--rosa-blush)">
+                <i data-lucide="user-check" class="w-6 h-6 text-white"></i>
+              </div>
+              <span class="text-xs font-medium text-green-600">+2</span>
+            </div>
+            <p class="text-3xl font-bold text-gray-800">18</p>
+            <p class="text-sm text-gray-500">Supervisores</p>
+          </div>
+          <div class="bg-white rounded-2xl p-5 shadow-sm">
+            <div class="flex items-center justify-between mb-3">
+              <div class="w-12 h-12 rounded-xl flex items-center justify-center" style="background: var(--amarelo-manteiga)">
+                <i data-lucide="book-open" class="w-6 h-6 text-gray-700"></i>
+              </div>
+            </div>
+            <p class="text-3xl font-bold text-gray-800">12</p>
+            <p class="text-sm text-gray-500">Turmas</p>
+          </div>
+          <div class="bg-white rounded-2xl p-5 shadow-sm">
+            <div class="flex items-center justify-between mb-3">
+              <div class="w-12 h-12 rounded-xl flex items-center justify-center" style="background: var(--verde-menta)">
+                <i data-lucide="activity" class="w-6 h-6 text-gray-700"></i>
+              </div>
+              <span class="text-xs font-medium text-green-600">98%</span>
+            </div>
+            <p class="text-3xl font-bold text-gray-800">Presente</p>
+            <p class="text-sm text-gray-500">Hoje</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+        <button onclick="openAdminSection('alunos')" class="bg-white rounded-2xl p-5 shadow-sm card-hover text-left">
+          <div class="w-14 h-14 rounded-xl mb-3 flex items-center justify-center" style="background: var(--rosa-blush)">
+            <i data-lucide="baby" class="w-7 h-7 text-white"></i>
+          </div>
+          <h4 class="font-semibold text-gray-800 mb-1">Cadastro de Alunos</h4>
+          <p class="text-sm text-gray-500">Gerenciar matrículas</p>
+        </button>
+
+        <button onclick="openAdminSection('supervisores')" class="bg-white rounded-2xl p-5 shadow-sm card-hover text-left">
+          <div class="w-14 h-14 rounded-xl mb-3 flex items-center justify-center" style="background: var(--azul-bebe)">
+            <i data-lucide="graduation-cap" class="w-7 h-7 text-gray-700"></i>
+          </div>
+          <h4 class="font-semibold text-gray-800 mb-1">Cadastro de Supervisores</h4>
+          <p class="text-sm text-gray-500">Gerenciar professores</p>
+        </button>
+
+        <button onclick="openAdminSection('turmas')" class="bg-white rounded-2xl p-5 shadow-sm card-hover text-left">
+          <div class="w-14 h-14 rounded-xl mb-3 flex items-center justify-center" style="background: var(--amarelo-manteiga)">
+            <i data-lucide="school" class="w-7 h-7 text-gray-700"></i>
+          </div>
+          <h4 class="font-semibold text-gray-800 mb-1">Cadastro de Turmas</h4>
+          <p class="text-sm text-gray-500">Organizar classes</p>
+        </button>
+
+        <button onclick="openAdminSection('cardapio')" class="bg-white rounded-2xl p-5 shadow-sm card-hover text-left">
+          <div class="w-14 h-14 rounded-xl mb-3 flex items-center justify-center" style="background: var(--pessego-claro)">
+            <i data-lucide="utensils" class="w-7 h-7 text-white"></i>
+          </div>
+          <h4 class="font-semibold text-gray-800 mb-1">Gerenciar Cardápio</h4>
+          <p class="text-sm text-gray-500">Planejar refeições</p>
+        </button>
+
+        <button onclick="openAdminSection('programacao')" class="bg-white rounded-2xl p-5 shadow-sm card-hover text-left">
+          <div class="w-14 h-14 rounded-xl mb-3 flex items-center justify-center" style="background: var(--lilas-suave)">
+            <i data-lucide="calendar" class="w-7 h-7 text-gray-700"></i>
+          </div>
+          <h4 class="font-semibold text-gray-800 mb-1">Gerenciar Programação</h4>
+          <p class="text-sm text-gray-500">Atividades semanais</p>
+        </button>
+
+        <button onclick="openAdminSection('relatorios')" class="bg-white rounded-2xl p-5 shadow-sm card-hover text-left">
+          <div class="w-14 h-14 rounded-xl mb-3 flex items-center justify-center" style="background: var(--verde-menta)">
+            <i data-lucide="bar-chart-3" class="w-7 h-7 text-gray-700"></i>
+          </div>
+          <h4 class="font-semibold text-gray-800 mb-1">Relatórios Mensais</h4>
+          <p class="text-sm text-gray-500">Resumo automático</p>
+        </button>
+      </div>
+
+      <!-- Resumo Mensal Automático -->
+      <div class="bg-gradient-to-br from-purple-50 to-pink-50 rounded-2xl p-6 shadow-sm">
+        <div class="flex items-start justify-between mb-4">
+          <div>
+            <h3 class="text-xl font-bold text-gray-800 mb-1">Resumo Mensal Automático</h3>
+            <p class="text-sm text-gray-600">Outubro 2025</p>
+          </div>
+          <button class="px-4 py-2 rounded-xl bg-white text-purple-600 font-medium text-sm hover:bg-purple-50 transition-colors">
+            <i data-lucide="download" class="w-4 h-4 inline mr-1"></i>
+            Exportar
+          </button>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white rounded-xl p-4">
+            <p class="text-xs text-gray-500 mb-1">Presença Média</p>
+            <p class="text-2xl font-bold text-gray-800">96%</p>
+          </div>
+          <div class="bg-white rounded-xl p-4">
+            <p class="text-xs text-gray-500 mb-1">Refeições Servidas</p>
+            <p class="text-2xl font-bold text-gray-800">2.840</p>
+          </div>
+          <div class="bg-white rounded-xl p-4">
+            <p class="text-xs text-gray-500 mb-1">Atividades Realizadas</p>
+            <p class="text-2xl font-bold text-gray-800">428</p>
+          </div>
+          <div class="bg-white rounded-xl p-4">
+            <p class="text-xs text-gray-500 mb-1">Incidentes</p>
+            <p class="text-2xl font-bold text-gray-800">3</p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Admin Sections -->
+  <div id="adminSectionAlunos" class="hidden">
+    <main class="max-w-6xl mx-auto px-4 py-6">
+      <div class="bg-white rounded-2xl p-6 shadow-sm">
+        <h3 class="text-xl font-bold text-gray-800 mb-6">Cadastro de Alunos</h3>
+        <form class="space-y-4">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="text-sm text-gray-700 mb-1 block">Nome Completo</label>
+              <input type="text" class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-purple-300 focus:outline-none bg-gray-50">
+            </div>
+            <div>
+              <label class="text-sm text-gray-700 mb-1 block">Data de Nascimento</label>
+              <input type="date" class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-purple-300 focus:outline-none bg-gray-50">
+            </div>
+          <div>
+            <label class="text-sm text-gray-700 mb-1 block">Turma</label>
+            <select class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-purple-300 focus:outline-none bg-gray-50">
+              <option>Berçário II - A</option>
+              <option>Berçário II - B</option>
+              <option>Maternal I - A</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-sm text-gray-700 mb-1 block">Alergias</label>
+            <input type="text" placeholder="Separar com vírgulas" class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-purple-300 focus:outline-none bg-gray-50">
+          </div>
+          <button type="button" class="w-full py-3 rounded-xl btn-primary text-white font-medium">Cadastrar Aluno</button>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <div id="adminSectionCardapio" class="hidden">
+    <main class="max-w-6xl mx-auto px-4 py-6">
+      <div class="bg-white rounded-2xl p-6 shadow-sm">
+        <h3 class="text-xl font-bold text-gray-800 mb-6">Gerenciar Cardápio</h3>
+        <div class="space-y-4">
+          <div class="p-4 rounded-xl border-2 border-gray-200">
+            <p class="text-sm font-semibold text-gray-800 mb-3">Segunda-feira</p>
+            <div class="space-y-2">
+              <input type="text" placeholder="Café da manhã" value="Pão integral, leite, fruta" class="w-full px-3 py-2 rounded-lg border-gray-200 text-sm">
+              <input type="text" placeholder="Almoço" value="Arroz, feijão, frango, legumes" class="w-full px-3 py-2 rounded-lg border border-gray-200 text-sm">
+              <input type="text" placeholder="Lanche" value="Iogurte e biscoito" class="w-full px-3 py-2 rounded-lg border border-gray-200 text-sm">
+            </div>
+          </div>
+          <button class="w-full py-3 rounded-xl btn-primary text-white font-medium">Salvar Cardápio Semanal</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="adminSectionProgramacao" class="hidden">
+    <main class="max-w-6xl mx-auto px-4 py-6">
+      <div class="bg-white rounded-2xl p-6 shadow-sm">
+        <h3 class="text-xl font-bold text-gray-800 mb-6">Gerenciar Programação da Semana</h3>
+        <div class="space-y-4">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl border-2 border-gray-200">
+              <p class="text-sm font-semibold mb-3" style="color: var(--rosa-blush)">Segunda</p>
+              <input type="text" placeholder="Atividade" value="Atividade Sensorial" class="w-full px-3 py-2 rounded-lg border border-gray-200 text-sm mb-2">
+              <input type="text" placeholder="Descrição" value="Texturas e sons" class="w-full px-3 py-2 rounded-lg border border-gray-200 text-sm">
+            </div>
+            <div class="p-4 rounded-xl border-2 border-gray-200">
+              <p class="text-sm font-semibold mb-3" style="color: var(--azul-bebe)">Terça</p>
+              <input type="text" placeholder="Atividade" value="Musicalização" class="w-full px-3 py-2 rounded-lg border border-gray-200 text-sm mb-2">
+              <input type="text" placeholder="Descrição" value="Instrumentos e cantigas" class="w-full px-3 py-2 rounded-lg border border-gray-200 text-sm">
+            </div>
+          </div>
+          <button class="w-full py-3 rounded-xl btn-primary text-white font-medium">Salvar Programação</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="adminSectionRelatorios" class="hidden">
+    <main class="max-w-6xl mx-auto px-4 py-6">
+      <div class="space-y-4">
+        <div class="bg-gradient-to-br from-purple-50 to-pink-50 rounded-2xl p-6 shadow-sm">
+          <h3 class="text-xl font-bold text-gray-800 mb-4">Relatórios Mensais</h3>
+          <div class="bg-white rounded-xl p-5 mb-4">
+            <h4 class="font-semibold text-gray-800 mb-3">Outubro 2025</h4>
+            <div class="grid sm:grid-cols-2 gap-4 mb-4">
+              <div>
+                <p class="text-xs text-gray-500 mb-1">Total de Presenças</p>
+                <p class="text-xl font-bold text-gray-800">2.847 dias</p>
+              </div>
+              <div>
+                <p class="text-xs text-gray-500 mb-1">Taxa de Frequência</p>
+                <p class="text-xl font-bold text-green-600">96.2%</p>
+              </div>
+            <div class="space-y-2">
+              <div class="flex justify-between text-sm">
+                <span class="text-gray-600">Berçário II A</span>
+                <span class="font-medium">98%</span>
+              </div>
+              <div class="w-full bg-gray-200 rounded-full h-2">
+                <div class="bg-green-500 h-2 rounded-full" style="width: 98%"></div>
+              </div>
+              <div class="flex justify-between text-sm mt-3">
+                <span class="text-gray-600">Berçário II B</span>
+                <span class="font-medium">95%</span>
+              </div>
+              <div class="w-full bg-gray-200 rounded-full h-2">
+                <div class="bg-green-500 h-2 rounded-full" style="width: 95%"></div>
+              </div>
+            </div>
+          </div>
+          <button class="w-full py-3 rounded-xl bg-white text-purple-600 font-medium hover:bg-purple-50 transition-colors flex items-center justify-center gap-2">
+            <i data-lucide="download" class="w-5 h-5"></i>
+            Baixar Relatório Completo PDF
+          </button>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- Emergency Modal -->
+<div id="emergencyModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4 fade-in">
+  <div class="bg-white rounded-3xl p-6 max-w-sm w-full slide-in">
+    <div class="text-center mb-6">
+      <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-red-100 flex items-center justify-center">
+        <i data-lucide="phone-call" class="w-8 h-8 text-red-600"></i>
+      </div>
+      <h3 class="text-xl font-bold text-gray-800 mb-2">Contato de Emergência</h3>
+      <p class="text-sm text-gray-600">Selecione uma opção de contato</p>
+    </div>
+    <div class="space-y-3">
+      <a href="tel:+5511999999999" class="block w-full p-4 rounded-xl bg-red-600 text-white text-center font-medium hover:bg-red-700 transition-colors">
+        <i data-lucide="phone" class="w-5 h-5 inline mr-2"></i>
+        Ligar para Escola
+      </a>
+      <a href="tel:+5511988888888" class="block w-full p-4 rounded-xl bg-amber-600 text-white text-center font-medium hover:bg-amber-700 transition-colors">
+        <i data-lucide="user" class="w-5 h-5 inline mr-2"></i>
+        Ligar para Responsável
+      </a>
+      <button onclick="closeEmergency()" class="block w-full p-4 rounded-xl bg-gray-100 text-gray-700 text-center font-medium hover:bg-gray-200 transition-colors">
+        Cancelar
+      </button>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+let currentUser = null;
+let navigationStack = [];
+
+function initLucide() {
+  if (typeof lucide !== 'undefined') {
+    lucide.createIcons();
+  }
+}
+
+function login(userType) {
+  currentUser = userType;
+  navigationStack = ['login'];
+  
+  document.getElementById('loginScreen').classList.add('hidden');
+  
+  if (userType === 'familiar') {
+    document.getElementById('familiarScreen').classList.remove('hidden');
+    navigationStack.push('familiar');
+  } else if (userType === 'supervisor') {
+    document.getElementById('supervisorScreen').classList.remove('hidden');
+    navigationStack.push('supervisor');
+  } else if (userType === 'admin') {
+    document.getElementById('adminScreen').classList.remove('hidden');
+    navigationStack.push('admin');
+  }
+  
+  setTimeout(initLucide, 50);
+}
+
+function logout() {
+  currentUser = null;
+  navigationStack = [];
+  document.getElementById('familiarScreen').classList.add('hidden');
+  document.getElementById('supervisorScreen').classList.add('hidden');
+  document.getElementById('adminScreen').classList.add('hidden');
+  document.getElementById('loginScreen').classList.remove('hidden');
+}
+
+function backToDashboard() {
+  logout();
+}
+
+function openStudentRecord(name) {
+  document.getElementById('supervisorMain').classList.add('hidden');
+  document.getElementById('studentRecord').classList.remove('hidden');
+  document.getElementById('supervisorBackBtn').style.display = 'block';
+  document.getElementById('selectedStudentName').textContent = name;
+  navigationStack.push('studentRecord');
+  setTimeout(initLucide, 50);
+}
+
+function backToSupervisorDash() {
+  document.getElementById('studentRecord').classList.add('hidden');
+  document.getElementById('supervisorMain').classList.remove('hidden');
+  document.getElementById('supervisorBackBtn').style.display = 'none';
+  navigationStack.pop();
+  setTimeout(initLucide, 50);
+}
+
+function openAdminSection(section) {
+  document.getElementById('adminMain').classList.add('hidden');
+  document.getElementById('adminBackBtn').style.display = 'block';
+  
+  document.querySelectorAll('[id^="adminSection"]').forEach(el => el.classList.add('hidden'));
+  
+  if (section === 'alunos') {
+    document.getElementById('adminSectionAlunos').classList.remove('hidden');
+  } else if (section === 'cardapio') {
+    document.getElementById('adminSectionCardapio').classList.remove('hidden');
+  } else if (section === 'programacao') {
+    document.getElementById('adminSectionProgramacao').classList.remove('hidden');
+  } else if (section === 'relatorios') {
+    document.getElementById('adminSectionRelatorios').classList.remove('hidden');
+  } else {
+    showToast('Funcionalidade em desenvolvimento');
+    backToAdminDash();
+    return;
+  }
+  
+  navigationStack.push('adminSection');
+  setTimeout(initLucide, 50);
+}
+
+function backToAdminDash() {
+  document.getElementById('adminMain').classList.remove('hidden');
+  document.getElementById('adminBackBtn').style.display = 'none';
+  document.querySelectorAll('[id^="adminSection"]').forEach(el => el.classList.add('hidden'));
+  navigationStack.pop();
+  setTimeout(initLucide, 50);
+}
+
+function selectMood(btn, mood) {
+  document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function showEmergency() {
+  document.getElementById('emergencyModal').classList.remove('hidden');
+  setTimeout(initLucide, 50);
+}
+
+function closeEmergency() {
+  document.getElementById('emergencyModal').classList.add('hidden');
+}
+
+function showToast(message) {
+  const toast = document.createElement('div');
+  toast.className = 'fixed bottom-20 left-1/2 -translate-x-1/2 bg-gray-800 text-white px-6 py-3 rounded-full shadow-lg z-50 fade-in';
+  toast.textContent = message;
+  document.body.appendChild(toast);
+  setTimeout(() => {
+    toast.remove();
+  }, 2000);
+}
+
+// Close modal on backdrop click
+document.getElementById('emergencyModal')?.addEventListener('click', function(e) {
+  if (e.target === this) {
+    closeEmergency();
+  }
+});
+
+window.addEventListener('DOMContentLoaded', () => {
+  initLucide();
+});
+</script>
+
+</body>
+</html>
